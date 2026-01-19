@@ -1,0 +1,180 @@
+# Obsidian AsciiDoc Viewer - PDF Theme (Dark)
+# Purple/Violet security-focused theme
+
+extends: default
+
+page:
+  background_color: '#1a1a1a'
+  layout: portrait
+  size: A4
+  margin: [0.75in, 0.75in, 0.75in, 0.75in]
+
+base:
+  font_color: '#e0e0e0'
+  font_family: Helvetica
+  font_size: 10
+  line_height_length: 14
+  line_height: $base_line_height_length / $base_font_size
+
+heading:
+  font_color: '#cba6f7'
+  font_style: bold
+  h1:
+    font_size: 28
+    margin_top: 0
+    margin_bottom: 20
+  h2:
+    font_size: 22
+    margin_top: 30
+    margin_bottom: 10
+    border_width: 0
+    border_color: '#cba6f7'
+  h3:
+    font_size: 16
+    margin_top: 20
+    margin_bottom: 8
+  h4:
+    font_size: 14
+    margin_top: 16
+    margin_bottom: 6
+  h5:
+    font_size: 12
+  h6:
+    font_size: 10
+
+title_page:
+  align: center
+  background_color: '#1a1a1a'
+  title:
+    top: 35%
+    font_size: 36
+    font_color: '#cba6f7'
+    font_style: bold
+    line_height: 1.2
+  subtitle:
+    font_size: 18
+    font_color: '#f5c2e7'
+    margin_top: 20
+  authors:
+    font_size: 14
+    font_color: '#b0b0b0'
+    margin_top: 30
+  revision:
+    font_size: 12
+    font_color: '#6c7086'
+    margin_top: 20
+
+link:
+  font_color: '#cba6f7'
+
+code:
+  font_family: M+ 1mn
+  font_color: '#cdd6f4'
+  font_size: 9
+  background_color: '#11111b'
+  border_color: '#cba6f7'
+  border_radius: 6
+  border_width: 1
+  padding: [8, 10, 8, 10]
+
+codespan:
+  font_family: $code_font_family
+  font_color: '#cba6f7'
+  font_size: 0.95em
+  background_color: '#2a1a3a'
+  border_radius: 3
+
+literal:
+  font_family: $code_font_family
+  font_color: '#a6e3a1'
+  font_size: 0.95em
+
+table:
+  border_color: '#444444'
+  border_width: 1
+  head:
+    background_color: '#2a1a3a'
+    font_color: '#cba6f7'
+    font_style: bold
+  body:
+    background_color: '#1a1a1a'
+    stripe_background_color: '#222222'
+  cell:
+    padding: [6, 10, 6, 10]
+  foot:
+    background_color: '#2a1a3a'
+
+admonition:
+  column_rule_color: '#cba6f7'
+  column_rule_width: 3
+  padding: [10, 12, 10, 12]
+  label:
+    font_color: '#cba6f7'
+    font_style: bold
+  note:
+    border_color: '#cba6f7'
+    background_color: '#2a1a4a'
+  tip:
+    border_color: '#a6e3a1'
+    background_color: '#1a3a2a'
+    label:
+      font_color: '#a6e3a1'
+  warning:
+    border_color: '#fab387'
+    background_color: '#3a2a1a'
+    label:
+      font_color: '#fab387'
+  important:
+    border_color: '#f38ba8'
+    background_color: '#3a1a1a'
+    label:
+      font_color: '#f38ba8'
+  caution:
+    border_color: '#f38ba8'
+    background_color: '#3a1a1a'
+    label:
+      font_color: '#f38ba8'
+
+blockquote:
+  font_color: '#b0b0b0'
+  font_style: italic
+  border_color: '#cba6f7'
+  border_width: 3
+  padding: [0, 0, 0, 15]
+
+sidebar:
+  background_color: '#252525'
+  border_color: '#cba6f7'
+  border_radius: 6
+  border_width: 1
+  padding: [12, 15, 12, 15]
+  title:
+    font_color: '#cba6f7'
+    font_style: bold
+
+toc:
+  font_color: '#e0e0e0'
+  dot_leader:
+    content: '. '
+    font_color: '#6c7086'
+  h2_font_color: '#cba6f7'
+
+footer:
+  font_size: 9
+  font_color: '#6c7086'
+  border_color: '#cba6f7'
+  border_width: 0.5
+  height: 0.75in
+  recto:
+    center:
+      content: '{page-number}'
+    right:
+      content: '{document-title}'
+  verso:
+    center:
+      content: '{page-number}'
+    left:
+      content: '{document-title}'
+
+header:
+  height: 0

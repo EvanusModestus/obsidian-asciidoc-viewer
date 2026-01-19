@@ -1,0 +1,143 @@
+= Settings Reference
+:description: Complete reference for all plugin settings
+:page-toclevels: 2
+
+== Security Settings
+
+=== Safe Mode
+
+[cols="1,3"]
+|===
+|Option |Description
+
+|**SECURE** (default)
+|Maximum security - disables file system access and includes
+
+|**SAFE**
+|Reduced security - allows some includes (trusted content only)
+|===
+
+=== Allow External Images
+
+Default: **Disabled**
+
+When enabled, allows loading images from `https://` URLs.
+
+WARNING: External images can be used for tracking. Only enable for trusted documents.
+
+=== Allow External Links
+
+Default: **Enabled**
+
+When enabled, allows clickable links to external URLs.
+
+== Diagram Settings
+
+=== Diagram Strategy
+
+[cols="1,3"]
+|===
+|Option |Description
+
+|**Disabled**
+|No diagram rendering
+
+|**Mermaid Only** (default)
+|Client-side Mermaid.js rendering
+
+|**Self-Hosted Kroki**
+|Mermaid + PlantUML via local Kroki server
+|===
+
+=== Kroki Server URL
+
+Default: `http://localhost:8000`
+
+URL of your self-hosted Kroki server. Only localhost and private IPs allowed.
+
+== Feature Settings
+
+=== Enable Math (KaTeX)
+
+Default: **Disabled**
+
+Enable LaTeX math rendering for `stem:` expressions.
+
+=== Enable Syntax Highlighting
+
+Default: **Enabled**
+
+Enable syntax highlighting for code blocks.
+
+=== Enable Table of Contents
+
+Default: **Disabled**
+
+Generate and display a table of contents.
+
+== Appearance Settings
+
+=== Theme
+
+[cols="1,3"]
+|===
+|Option |Description
+
+|**Obsidian Native** (default)
+|Uses Obsidian's CSS variables - adapts to your theme
+
+|**Classic Asciidoctor**
+|Traditional Asciidoctor styling with serif fonts
+
+|**Minimal**
+|Clean, minimal styling
+|===
+
+=== Font Size
+
+Default: **16**
+
+Base font size for rendered content (10-24 px).
+
+== Settings Interface
+
+[source,typescript]
+----
+interface AsciidocSettings {
+  // Security
+  safeMode: 'secure' | 'safe';
+  allowExternalImages: boolean;
+  allowExternalLinks: boolean;
+
+  // Diagrams
+  diagramStrategy: 'disabled' | 'mermaid-only' | 'self-hosted-kroki';
+  krokiServerUrl: string;
+
+  // Features
+  enableMath: boolean;
+  enableSyntaxHighlight: boolean;
+  enableTableOfContents: boolean;
+
+  // Appearance
+  theme: 'obsidian-native' | 'asciidoctor' | 'default';
+  fontSize: number;
+}
+----
+
+== Default Values
+
+[source,typescript]
+----
+const DEFAULT_SETTINGS: AsciidocSettings = {
+  safeMode: 'secure',
+  allowExternalImages: false,
+  allowExternalLinks: true,
+  diagramStrategy: 'mermaid-only',
+  krokiServerUrl: 'http://localhost:8000',
+  enableMath: false,
+  enableSyntaxHighlight: true,
+  enableTableOfContents: false,
+  theme: 'obsidian-native',
+  fontSize: 16,
+};
+----

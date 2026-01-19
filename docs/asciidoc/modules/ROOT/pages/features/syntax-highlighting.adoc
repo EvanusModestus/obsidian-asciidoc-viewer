@@ -1,0 +1,118 @@
+= Syntax Highlighting
+:description: Code block syntax highlighting support
+:page-toclevels: 2
+
+== Overview
+
+Code blocks are automatically syntax highlighted using highlight.js (bundled).
+
+== Usage
+
+Specify the language in the source block:
+
+[source,asciidoc]
+----
+[source,python]
+ ----
+ def hello():
+     print("Hello, AsciiDoc!")
+ ----
+----
+
+== Supported Languages
+
+Common languages include:
+
+[cols="1,1,1"]
+|===
+|Language |Identifier |Extension
+
+|Python
+|`python`
+|`.py`
+
+|JavaScript
+|`javascript` or `js`
+|`.js`
+
+|TypeScript
+|`typescript` or `ts`
+|`.ts`
+
+|Bash/Shell
+|`bash` or `shell`
+|`.sh`
+
+|JSON
+|`json`
+|`.json`
+
+|YAML
+|`yaml`
+|`.yml`
+
+|HTML
+|`html`
+|`.html`
+
+|CSS
+|`css`
+|`.css`
+
+|SQL
+|`sql`
+|`.sql`
+
+|Go
+|`go`
+|`.go`
+
+|Rust
+|`rust`
+|`.rs`
+
+|Java
+|`java`
+|`.java`
+|===
+
+== Examples
+
+=== JavaScript
+
+[source,javascript]
+----
+async function fetchData(url) {
+  const response = await fetch(url);
+  return response.json();
+}
+----
+
+=== Python
+
+[source,python]
+----
+from typing import List
+
+def process_items(items: List[str]) -> dict:
+    return {item: len(item) for item in items}
+----
+
+=== YAML
+
+[source,yaml]
+----
+server:
+  host: localhost
+  port: 8080
+  ssl:
+    enabled: true
+    cert: /path/to/cert.pem
+----
+
+== Configuration
+
+Syntax highlighting is enabled by default. To disable:
+
+. Open Settings → AsciiDoc Viewer
+. Toggle "Enable Syntax Highlighting"

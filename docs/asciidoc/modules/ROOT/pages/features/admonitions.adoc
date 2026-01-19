@@ -1,0 +1,103 @@
+= Admonitions
+:description: AsciiDoc admonition blocks for callouts and warnings
+:page-toclevels: 2
+
+== Overview
+
+Admonitions are callout blocks for highlighting important information.
+
+== Types
+
+AsciiDoc supports five admonition types:
+
+=== NOTE
+
+General information or tips.
+
+[source,asciidoc]
+----
+NOTE: This is additional information the reader should know.
+----
+
+NOTE: This is additional information the reader should know.
+
+=== TIP
+
+Helpful suggestions or best practices.
+
+[source,asciidoc]
+----
+TIP: Use keyboard shortcuts to work faster.
+----
+
+TIP: Use keyboard shortcuts to work faster.
+
+=== WARNING
+
+Potential issues to be aware of.
+
+[source,asciidoc]
+----
+WARNING: This operation cannot be undone.
+----
+
+WARNING: This operation cannot be undone.
+
+=== IMPORTANT
+
+Critical information that must not be missed.
+
+[source,asciidoc]
+----
+IMPORTANT: Always back up your data before upgrading.
+----
+
+IMPORTANT: Always back up your data before upgrading.
+
+=== CAUTION
+
+Dangerous operations or security concerns.
+
+[source,asciidoc]
+----
+CAUTION: Enabling this setting may expose sensitive data.
+----
+
+CAUTION: Enabling this setting may expose sensitive data.
+
+== Block Syntax
+
+For multi-line admonitions, use block syntax:
+
+[source,asciidoc]
+----
+[NOTE]
+====
+This is a longer note that spans multiple paragraphs.
+
+It can include:
+
+* Lists
+* Code blocks
+* Other formatting
+====
+----
+
+[NOTE]
+====
+This is a longer note that spans multiple paragraphs.
+
+It can include:
+
+* Lists
+* Code blocks
+* Other formatting
+====
+
+== Styling
+
+Admonitions are styled to match Obsidian's theme:
+
+* Color-coded borders (left edge)
+* Matching background gradients
+* Appropriate icons

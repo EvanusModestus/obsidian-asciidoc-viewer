@@ -1,0 +1,79 @@
+= Edit/Read Mode
+:description: Toggle between source editing and rendered preview
+:page-toclevels: 2
+
+== Overview
+
+The plugin supports two view modes:
+
+* **Read Mode** - Rendered AsciiDoc preview
+* **Edit Mode** - Source code editor
+
+== Switching Modes
+
+=== Keyboard Shortcut
+
+Press `Ctrl+E` (or `Cmd+E` on Mac) to toggle between modes.
+
+This matches Obsidian's native markdown behavior.
+
+=== Toolbar Buttons
+
+The toolbar shows two buttons:
+
+* **Edit** (code icon) - Switch to source editor
+* **Read** (eye icon) - Switch to rendered preview
+
+== Edit Mode Features
+
+=== Auto-Save
+
+Changes are saved automatically as you type. No need to manually save.
+
+=== Keyboard Shortcuts
+
+[cols="1,2"]
+|===
+|Shortcut |Action
+
+|`Ctrl+S` / `Cmd+S`
+|Save and switch to Read mode
+
+|`Tab`
+|Insert 2-space indent
+
+|`Shift+Tab`
+|Remove indent (coming soon)
+|===
+
+=== Editor Settings
+
+The editor uses:
+
+* Monospace font (configurable)
+* Proper line height for readability
+* Spellcheck disabled (for code/markup)
+* Tab size of 2 spaces
+
+== Read Mode Features
+
+=== Live Preview
+
+The preview updates immediately when switching from Edit mode.
+
+=== Theme Integration
+
+Preview respects your Obsidian theme settings:
+
+* Light/dark mode
+* Accent colors
+* Font sizes
+
+=== Interactive Elements
+
+In read mode, you can:
+
+* Click links to navigate
+* Expand collapsible sections
+* View rendered diagrams
+* Copy code blocks

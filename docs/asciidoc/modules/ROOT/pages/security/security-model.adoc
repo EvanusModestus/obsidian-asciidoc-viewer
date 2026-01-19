@@ -1,0 +1,199 @@
+= Security Model
+:description: Understanding the 4-layer security model
+:page-toclevels: 3
+
+The Obsidian AsciiDoc Viewer implements **defense-in-depth** security with four independent protection layers.
+
+== Why Security Matters
+
+AsciiDoc documents can contain:
+
+* External includes (`include::`)
+* Embedded scripts
+* External images and resources
+* Arbitrary attributes
+* Diagram code
+
+Without proper security, opening an untrusted `.adoc` file could:
+
+* Execute malicious JavaScript (XSS)
+* Exfiltrate data to external servers
+* Access local file system
+* Perform SSRF attacks
+
+== The 4-Layer Model
+
+[mermaid]
+----
+flowchart TB
+    subgraph L1["Layer 1: Asciidoctor.js SECURE Mode"]
+        L1A["Disables include directives"]
+        L1B["Blocks file system access"]
+        L1C["Restricts document attributes"]
+    end
+
+    subgraph L2["Layer 2: Attribute Filtering"]
+        L2A["Blocks dangerous attributes"]
+        L2B["Sanitizes user-defined attributes"]
+        L2C["Removes macro definitions"]
+    end
+
+    subgraph L3["Layer 3: DOMPurify Sanitization"]
+        L3A["Strips all script tags"]
+        L3B["Removes event handlers"]
+        L3C["Validates URLs"]
+        L3D["Allowlist-based filtering"]
+    end
+
+    subgraph L4["Layer 4: CSP-Compatible Output"]
+        L4A["No inline scripts"]
+        L4B["No eval or new Function"]
+        L4C["No style attributes"]
+        L4D["External links secured"]
+    end
+
+    INPUT["Untrusted .adoc Input"] --> L1
+    L1 --> L2
+    L2 --> L3
+    L3 --> L4
+    L4 --> OUTPUT["Safe HTML Output"]
+
+    style L1 fill:#2a1a4a,stroke:#cba6f7,color:#e0e0e0
+    style L2 fill:#2a1a4a,stroke:#f5c2e7,color:#e0e0e0
+    style L3 fill:#2a1a4a,stroke:#89b4fa,color:#e0e0e0
+    style L4 fill:#2a1a4a,stroke:#a6e3a1,color:#e0e0e0
+    style INPUT fill:#3a1a1a,stroke:#f38ba8,color:#e0e0e0
+    style OUTPUT fill:#1a3a2a,stroke:#a6e3a1,color:#e0e0e0
+----
+
+== Layer 1: Asciidoctor.js SECURE Mode
+
+The first layer uses Asciidoctor.js in SECURE mode:
+
+[source,typescript]
+----
+const options = {
+  safe: 20, // SECURE mode
+  standalone: false,
+  attributes: {
+    'allow-uri-read': false,
+    'skip-front-matter': true
+  }
+};
+----
+
+This mode:
+
+* **Disables `include::`** - No file system access
+* **Blocks URI reading** - No external resource fetching
+* **Restricts attributes** - Only safe attributes allowed
+
+== Layer 2: Attribute Filtering
+
+Before conversion, dangerous attributes are stripped:
+
+[cols="1,2"]
+|===
+|Blocked Attribute |Reason
+
+|`allow-uri-read`
+|Enables external resource fetching
+
+|`data-uri`
+|Embeds data URIs (potential XSS)
+
+|`docinfo`
+|Injects arbitrary HTML
+
+|`header_footer`
+|Injects header/footer content
+|===
+
+== Layer 3: DOMPurify Sanitization
+
+All HTML output passes through DOMPurify:
+
+[source,typescript]
+----
+const config = {
+  ALLOWED_TAGS: [
+    'div', 'span', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'ul', 'ol', 'li', 'table', 'tr', 'td', 'th',
+    'a', 'strong', 'em', 'code', 'pre', 'img',
+    'svg', 'path', 'rect', 'circle', 'text', // For diagrams
+  ],
+  FORBID_TAGS: [
+    'script', 'style', 'iframe', 'object', 'embed', 'form'
+  ],
+  FORBID_ATTR: [
+    'onerror', 'onload', 'onclick', 'style'
+  ]
+};
+----
+
+== Layer 4: CSP-Compatible Output
+
+The final output is CSP-compatible:
+
+* No `<script>` tags
+* No inline event handlers
+* No `javascript:` URLs
+* External links have `rel="noopener noreferrer"`
+
+== URL Validation
+
+URLs are validated before rendering:
+
+[cols="1,1,2"]
+|===
+|URL Type |Status |Notes
+
+|`https://`
+|Allowed (with setting)
+|External images blocked by default
+
+|`http://`
+|Blocked
+|Insecure protocol
+
+|`javascript:`
+|Blocked
+|XSS vector
+
+|`data:`
+|Blocked
+|Potential XSS
+
+|`file://`
+|Blocked
+|Local file access
+
+|`obsidian://`
+|Allowed
+|Internal app links
+|===
+
+== Diagram Security
+
+=== Mermaid.js
+
+Mermaid runs with strict security:
+
+[source,typescript]
+----
+mermaid.initialize({
+  securityLevel: 'strict',
+  flowchart: { htmlLabels: false },
+  maxTextSize: 50000
+});
+----
+
+=== PlantUML
+
+PlantUML requires a self-hosted Kroki server:
+
+* Only `localhost` and private IPs allowed
+* Public Kroki.io is blocked by default
+* Server URL is validated before requests
+
+CAUTION: Only enable PlantUML if you control the Kroki server.

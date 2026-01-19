@@ -1,0 +1,229 @@
+= Supported AsciiDoc Features
+:description: Complete list of supported AsciiDoc features
+:page-toclevels: 2
+
+== Document Structure
+
+[cols="1,1,2"]
+|===
+|Feature |Support |Notes
+
+|Document title
+|Full
+|`= Title`
+
+|Section headings
+|Full
+|`==` through `======`
+
+|Document attributes
+|Partial
+|Safe attributes only
+
+|Includes
+|No
+|Blocked for security
+|===
+
+== Text Formatting
+
+[cols="1,1"]
+|===
+|Feature |Syntax
+
+|Bold
+|`*bold*`
+
+|Italic
+|`_italic_`
+
+|Monospace
+|`++`monospace`++`
+
+|Subscript
+|`~sub~`
+
+|Superscript
+|`^sup^`
+
+|Highlight
+|`#highlight#`
+
+|Strikethrough
+|`[line-through]#text#`
+|===
+
+== Lists
+
+=== Unordered Lists
+
+[source,asciidoc]
+----
+* Item 1
+* Item 2
+** Nested item
+** Another nested
+* Item 3
+----
+
+=== Ordered Lists
+
+[source,asciidoc]
+----
+. First
+. Second
+.. Nested first
+.. Nested second
+. Third
+----
+
+=== Definition Lists
+
+[source,asciidoc]
+----
+Term 1:: Definition 1
+Term 2:: Definition 2
+----
+
+== Links
+
+[cols="1,2"]
+|===
+|Type |Syntax
+
+|External URL
+|`https://example.com[Link text]`
+
+|Email
+|`mailto:user@example.com[Email]`
+
+|Cross-reference
+|`\<<section-id>>` or `xref:file.adoc[]`
+|===
+
+== Images
+
+[source,asciidoc]
+----
+image::path/to/image.png[Alt text]
+image::path/to/image.png[Alt text,width=300]
+----
+
+NOTE: External images are blocked by default for security.
+
+== Code Blocks
+
+=== Inline Code
+
+`++`inline code`++`
+
+=== Source Blocks
+
+[source,asciidoc]
+----
+[source,javascript]
+ ----
+ const x = 1;
+ ----
+----
+
+=== Literal Blocks
+
+[source,asciidoc]
+----
+....
+Literal content
+preserved as-is
+....
+----
+
+== Tables
+
+[source,asciidoc]
+----
+|===
+|Column 1 |Column 2 |Column 3
+
+|Cell 1
+|Cell 2
+|Cell 3
+
+|Cell 4
+|Cell 5
+|Cell 6
+|===
+----
+
+=== Table Options
+
+* Column alignment: `[cols="<,^,>"]`
+* Header row: First row after `|===`
+* Footer row: `[options="footer"]`
+
+== Admonitions
+
+* `NOTE:` - General information
+* `TIP:` - Helpful suggestions
+* `WARNING:` - Potential issues
+* `IMPORTANT:` - Critical information
+* `CAUTION:` - Dangerous operations
+
+== Blocks
+
+[cols="1,2"]
+|===
+|Block Type |Delimiter
+
+|Example
+|`====`
+
+|Sidebar
+|`****`
+
+|Quote
+|`____`
+
+|Literal
+|`....`
+
+|Listing
+|`----`
+
+|Comment
+|`////`
+|===
+
+== Special Features
+
+=== Collapsible Sections
+
+[source,asciidoc]
+----
+.Click to expand
+[%collapsible]
+====
+Hidden content here.
+====
+----
+
+=== Keyboard Macros
+
+`kbd:[Ctrl+S]` renders as kbd:[Ctrl+S]
+
+=== Button Macros
+
+`btn:[OK]` renders as btn:[OK]
+
+=== Menu Macros
+
+`menu:File[Save As...]` renders as menu:File[Save As...]
+
+== Not Supported
+
+These features are blocked for security:
+
+* `include::` directives
+* Custom macros
+* Arbitrary passthrough
+* External URI reading
+* Document info injection

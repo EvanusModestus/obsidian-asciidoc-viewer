@@ -1,0 +1,61 @@
+= Safe Modes
+:description: Understanding Asciidoctor safe mode levels
+:page-toclevels: 2
+
+== Safe Mode Levels
+
+Asciidoctor provides four safe mode levels. This plugin uses **SECURE** by default.
+
+[cols="1,1,3"]
+|===
+|Mode |Value |Description
+
+|UNSAFE
+|0
+|No restrictions - allows everything (never use with untrusted content)
+
+|SAFE
+|1
+|Disables include directives and some macros
+
+|SERVER
+|10
+|Like SAFE, plus restricts document attributes
+
+|**SECURE**
+|**20**
+|**Maximum security - disables all potentially dangerous features**
+|===
+
+== SECURE Mode (Default)
+
+SECURE mode provides:
+
+* **No file system access** - `include::` directives are disabled
+* **No URI reading** - Cannot fetch external resources
+* **Restricted attributes** - Dangerous attributes are blocked
+* **No document info** - Header/footer injection disabled
+
+== When to Use SAFE Mode
+
+Switch to SAFE mode only if:
+
+* You trust the document source
+* You need `include::` directives for local files
+* You're working with your own documentation
+
+WARNING: SAFE mode should only be used with documents you authored or trust completely.
+
+== Configuring Safe Mode
+
+In plugin settings:
+
+. Open Settings → AsciiDoc Viewer
+. Find "Safe Mode" setting
+. Choose between SECURE (recommended) or SAFE
+
+[source,typescript]
+----
+// Settings interface
+safeMode: 'secure' | 'safe'
+----

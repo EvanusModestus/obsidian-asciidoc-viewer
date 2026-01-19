@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-asciidoc-viewer",
+  "name": "AsciiDoc Viewer",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Secure AsciiDoc viewer with native .adoc file support and diagram rendering",
+  "author": "EvanusModestus",
+  "authorUrl": "https://github.com/evanusmodestus",
+  "isDesktopOnly": false
+}

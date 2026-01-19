@@ -1,0 +1,342 @@
+# Antora Playbook for Obsidian AsciiDoc Viewer
+# Run: npx antora antora-playbook.yml
+
+site:
+  title: Obsidian AsciiDoc Viewer
+  url: https://docs.example.com
+  start_page: obsidian-asciidoc::index.adoc
+
+content:
+  sources:
+    - url: /home/evanusmodestus/atelier/_bibliotheca/Principia
+      start_path: 02_Assets/PRJ-OBSIDIAN-ASCIIDOC/docs/asciidoc
+      branches: HEAD
+
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  supplemental_files:
+    - path: ui.yml
+      contents: |
+        static_files:
+          - .nojekyll
+    - path: partials/head-styles.hbs
+      contents: |
+        <script>
+        // Apply theme IMMEDIATELY using cookies (works on file:// URLs)
+        (function() {
+          function getCookie(name) {
+            var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? match[2] : null;
+          }
+          var t = getCookie('obsidian-asciidoc-theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        })();
+        </script>
+        <link rel="stylesheet" href="{{uiRootPath}}/css/site.css">
+        <link rel="stylesheet" href="{{uiRootPath}}/css/custom.css">
+        <style>
+        /* Prevent FOUC - hide until theme applied */
+        html:not([data-theme]) { visibility: hidden; }
+        html[data-theme] { visibility: visible; }
+        </style>
+    - path: partials/footer-scripts.hbs
+      contents: |
+        <script id="site-script" src="{{uiRootPath}}/js/site.js"></script>
+        <script>
+        (function() {
+          // Cookie helpers (works on file:// URLs unlike localStorage)
+          function getCookie(name) {
+            var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? match[2] : null;
+          }
+          function setCookie(name, value) {
+            document.cookie = name + '=' + value + ';path=/;max-age=31536000;SameSite=Lax';
+          }
+
+          // Theme Configuration - Purple/Violet accent for security-focused plugin
+          var themes = ['dark', 'catppuccin', 'light'];
+          var themeIcons = { 'dark': '🌙', 'catppuccin': '🐱', 'light': '☀️' };
+          var themeLabels = { 'dark': 'Dark', 'catppuccin': 'Mocha', 'light': 'Light' };
+
+          // Create theme toggle button
+          var toggle = document.createElement('div');
+          toggle.id = 'themeToggle';
+          toggle.style.cssText = 'position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#cba6f7,#f5c2e7);padding:12px 16px;border-radius:25px;cursor:pointer;z-index:1000;display:flex;align-items:center;gap:8px;box-shadow:0 4px 15px rgba(203,166,247,0.4);font-family:system-ui;';
+          toggle.innerHTML = '<span id="themeIcon">🌙</span><span id="themeLabel" style="color:#1e1e2e;font-weight:600;">Dark</span>';
+          document.body.appendChild(toggle);
+
+          var savedTheme = getCookie('obsidian-asciidoc-theme') || 'dark';
+
+          function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('themeIcon').textContent = themeIcons[theme];
+            document.getElementById('themeLabel').textContent = themeLabels[theme];
+            setCookie('obsidian-asciidoc-theme', theme);
+          }
+
+          applyTheme(savedTheme);
+
+          toggle.addEventListener('click', function() {
+            var current = getCookie('obsidian-asciidoc-theme') || 'dark';
+            var next = themes[(themes.indexOf(current) + 1) % themes.length];
+            applyTheme(next);
+          });
+
+          // Code Copy Buttons with Language Badge
+          document.querySelectorAll('.listingblock .content').forEach(function(content) {
+            content.style.position = 'relative';
+            var pre = content.querySelector('pre');
+            if (!pre) return;
+
+            var toolbar = document.createElement('div');
+            toolbar.className = 'code-toolbar';
+            toolbar.style.cssText = 'position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:6px;z-index:10;';
+
+            var code = pre.querySelector('code');
+            var lang = '';
+            if (code && code.className) {
+              var match = code.className.match(/language-(\w+)/);
+              if (match) lang = match[1];
+            }
+
+            var skipLangs = ['none', 'text', 'plaintext', 'nohighlight', ''];
+
+            if (lang && skipLangs.indexOf(lang.toLowerCase()) === -1) {
+              var badge = document.createElement('span');
+              badge.className = 'lang-badge';
+              badge.textContent = lang.toUpperCase();
+              badge.style.cssText = 'background:linear-gradient(135deg,#313244,#45475a);color:#cdd6f4;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:600;font-family:system-ui;letter-spacing:0.5px;border:1px solid #585b70;';
+              toolbar.appendChild(badge);
+            }
+
+            var btn = document.createElement('button');
+            btn.className = 'copy-btn';
+            btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+            btn.style.cssText = 'background:linear-gradient(135deg,#cba6f7,#f5c2e7);color:#1e1e2e;border:none;border-radius:4px;padding:6px 8px;cursor:pointer;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px;transition:all 0.2s;';
+            btn.onmouseenter = function() { btn.style.transform = 'scale(1.05)'; btn.style.boxShadow = '0 2px 8px rgba(203,166,247,0.4)'; };
+            btn.onmouseleave = function() { btn.style.transform = 'scale(1)'; btn.style.boxShadow = 'none'; };
+            toolbar.appendChild(btn);
+
+            content.appendChild(toolbar);
+
+            btn.addEventListener('click', function() {
+              var codeEl = pre.querySelector('code') || pre;
+              navigator.clipboard.writeText(codeEl.textContent).then(function() {
+                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                btn.style.background = 'linear-gradient(135deg,#a6e3a1,#94e2d5)';
+                setTimeout(function() {
+                  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+                  btn.style.background = 'linear-gradient(135deg,#cba6f7,#f5c2e7)';
+                }, 1500);
+              });
+            });
+          });
+
+          // Scroll to top button
+          var scrollBtn = document.createElement('button');
+          scrollBtn.innerHTML = '↑';
+          scrollBtn.style.cssText = 'position:fixed;bottom:90px;right:38px;width:40px;height:40px;background:linear-gradient(135deg,#cba6f7,#f5c2e7);border:none;border-radius:50%;color:#1e1e2e;font-size:20px;cursor:pointer;opacity:0;transition:opacity 0.3s;z-index:1000;box-shadow:0 4px 15px rgba(203,166,247,0.4);';
+          document.body.appendChild(scrollBtn);
+
+          window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+              scrollBtn.style.opacity = '1';
+              scrollBtn.style.pointerEvents = 'auto';
+            } else {
+              scrollBtn.style.opacity = '0';
+              scrollBtn.style.pointerEvents = 'none';
+            }
+          });
+
+          scrollBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        })();
+        </script>
+    - path: css/custom.css
+      contents: |
+        /* =============================================================================
+           Obsidian AsciiDoc Viewer - Purple/Violet Security Theme
+           Premium Dark Theme for Security-Focused Documentation
+           ============================================================================= */
+
+        :root {
+          --color-brand-1: #cba6f7;
+          --color-brand-2: #f5c2e7;
+          --color-brand-3: #a6e3a1;
+          --bg-primary: #1a1a1a;
+          --bg-secondary: #252525;
+          --bg-tertiary: #2d2d2d;
+          --text-primary: #e0e0e0;
+          --text-secondary: #b0b0b0;
+          --accent-primary: #cba6f7;
+          --accent-secondary: #f5c2e7;
+          --accent-success: #a6e3a1;
+        }
+
+        body { background: var(--bg-primary); color: var(--text-primary); }
+
+        .nav-panel-menu, .nav-panel { background: var(--bg-secondary) !important; border-right: 1px solid #333; }
+        .nav-panel-menu a, .nav-menu a, .nav-list a, .nav-link { color: var(--text-secondary) !important; transition: color 0.2s ease; }
+        .nav-panel-menu a:hover, .nav-menu a:hover, .nav-item.is-current-page > a { color: var(--accent-primary) !important; }
+        .nav-panel-explore, .nav-panel-explore .context { background: var(--bg-tertiary) !important; }
+        .nav-panel-explore .context .title, .nav-panel-explore .context .version { color: var(--text-primary) !important; }
+
+        .navbar, .toolbar { background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%) !important; border-bottom: 2px solid var(--accent-primary) !important; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        .navbar a, .toolbar a { color: var(--text-primary) !important; }
+        .navbar .home-link, .toolbar .home-link { color: var(--accent-primary) !important; font-weight: 600; }
+
+        .doc, .article, .content { background: var(--bg-primary) !important; color: var(--text-primary) !important; }
+        .doc h1 { color: var(--accent-primary) !important; border-bottom: 2px solid var(--accent-primary); padding-bottom: 0.5em; }
+        .doc h2, .doc h3, .doc h4, .doc h5, .doc h6 { color: var(--accent-primary) !important; }
+        .doc a { color: var(--accent-primary) !important; }
+        .doc a:hover { color: var(--accent-secondary) !important; }
+
+        /* Code Blocks - Catppuccin Mocha with Purple Accent */
+        .doc pre, .listingblock pre, pre.highlight {
+          background: linear-gradient(135deg, #11111b 0%, #181825 100%) !important;
+          border: 2px solid #cba6f7 !important;
+          border-radius: 10px !important;
+          padding: 1.2em 1.4em !important;
+          box-shadow: 0 8px 24px rgba(203, 166, 247, 0.15), 0 4px 8px rgba(0, 0, 0, 0.4) !important;
+          font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+          overflow-x: auto !important;
+          white-space: pre !important;
+          word-wrap: normal !important;
+        }
+
+        .doc pre code, .listingblock pre code {
+          white-space: pre !important;
+          word-break: normal !important;
+          overflow-wrap: normal !important;
+        }
+
+        .doc pre code, pre.highlight code { color: #cdd6f4 !important; background: transparent !important; }
+
+        /* Catppuccin Mocha Syntax Highlighting */
+        .hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #cba6f7 !important; font-weight: 600; }
+        .hljs-name, .hljs-tag { color: #89b4fa !important; font-weight: 600; }
+        .hljs-string, .hljs-attr { color: #a6e3a1 !important; }
+        .hljs-number, .hljs-literal { color: #fab387 !important; }
+        .hljs-comment { color: #6c7086 !important; font-style: italic; }
+        .hljs-function { color: #89b4fa !important; }
+        .hljs-variable { color: #f5c2e7 !important; }
+        .hljs-type { color: #f9e2af !important; }
+
+        /* Inline Code - Purple Glow */
+        .doc code:not([class]), .doc p code, .doc li code, .doc td code {
+          background: linear-gradient(135deg, #2a1a3a 0%, #1a0d2e 100%) !important;
+          color: #cba6f7 !important;
+          padding: 0.25em 0.6em !important;
+          border-radius: 5px !important;
+          border: 1px solid #cba6f7 !important;
+          text-shadow: 0 0 8px rgba(203, 166, 247, 0.5) !important;
+          font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        /* Admonitions - Security focused colors */
+        .admonitionblock { border-radius: 8px; margin: 1.5em 0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+        .admonitionblock td.content { color: #e0e0e0 !important; padding: 1em !important; }
+        .admonitionblock.note { background: linear-gradient(135deg, #2a1a4a 0%, #1a0d3e 100%) !important; border-left: 5px solid #cba6f7 !important; }
+        .admonitionblock.tip { background: linear-gradient(135deg, #1a3a2a 0%, #0d2117 100%) !important; border-left: 5px solid #a6e3a1 !important; }
+        .admonitionblock.warning { background: linear-gradient(135deg, #5c3a1a 0%, #372a0d 100%) !important; border-left: 5px solid #fab387 !important; }
+        .admonitionblock.caution { background: linear-gradient(135deg, #5c2a1a 0%, #37170d 100%) !important; border-left: 5px solid #f38ba8 !important; }
+        .admonitionblock.important { background: linear-gradient(135deg, #4a1a1a 0%, #2d0d0d 100%) !important; border-left: 5px solid #f38ba8 !important; }
+
+        /* Tables */
+        .doc table { background: var(--bg-secondary) !important; border: 1px solid #444 !important; }
+        .doc table th { background: var(--bg-tertiary) !important; color: var(--accent-primary) !important; }
+        .doc table td { border: 1px solid #444 !important; color: var(--text-primary) !important; }
+        .doc table tr:nth-child(even) { background: rgba(255, 255, 255, 0.02) !important; }
+
+        .footer { background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%) !important; border-top: 2px solid var(--accent-primary) !important; }
+        .footer a { color: var(--accent-primary) !important; }
+
+        /* Catppuccin Theme Override */
+        [data-theme="catppuccin"] { --bg-primary: #1e1e2e; --bg-secondary: #181825; --accent-primary: #cba6f7; }
+        [data-theme="catppuccin"] body { background: #1e1e2e; }
+        [data-theme="catppuccin"] .nav-panel { background: #181825 !important; }
+
+        /* Light Theme Override - High Contrast Readability */
+        [data-theme="light"] {
+          --bg-primary: #ffffff;
+          --bg-secondary: #f8f8f8;
+          --bg-tertiary: #eeeeee;
+          --text-primary: #1a1a1a;
+          --text-secondary: #333333;
+          --accent-primary: #7c3aed;
+          --accent-secondary: #9333ea;
+        }
+        [data-theme="light"] body { background: #ffffff; color: #1a1a1a; }
+        [data-theme="light"] .doc, [data-theme="light"] .article { background: #ffffff !important; color: #1a1a1a !important; }
+        [data-theme="light"] .doc p, [data-theme="light"] .doc li, [data-theme="light"] .doc td { color: #1a1a1a !important; }
+        [data-theme="light"] .doc h1 { color: #7c3aed !important; border-bottom-color: #7c3aed !important; }
+        [data-theme="light"] .doc h2, [data-theme="light"] .doc h3, [data-theme="light"] .doc h4 { color: #7c3aed !important; }
+        [data-theme="light"] .doc a { color: #7c3aed !important; }
+        [data-theme="light"] .doc a:hover { color: #9333ea !important; }
+        [data-theme="light"] .doc ol, [data-theme="light"] .doc ul { color: #1a1a1a !important; }
+        [data-theme="light"] .doc ol li::marker, [data-theme="light"] .doc ul li::marker { color: #7c3aed !important; }
+
+        /* Light Theme - Navigation & TOC */
+        [data-theme="light"] .nav-panel, [data-theme="light"] .nav-panel-menu { background: #f8f8f8 !important; border-right: 1px solid #ddd !important; }
+        [data-theme="light"] .nav-panel-menu a, [data-theme="light"] .nav-list a, [data-theme="light"] .nav-link { color: #333333 !important; }
+        [data-theme="light"] .nav-panel-menu a:hover, [data-theme="light"] .nav-item.is-current-page > a { color: #7c3aed !important; }
+        [data-theme="light"] .nav-panel-explore, [data-theme="light"] .nav-panel-explore .context { background: #eeeeee !important; }
+        [data-theme="light"] .nav-panel-explore .context .title { color: #1a1a1a !important; }
+        [data-theme="light"] .toc a { color: #333333 !important; }
+        [data-theme="light"] .toc a:hover { color: #7c3aed !important; }
+        [data-theme="light"] .toc .toc-title { color: #1a1a1a !important; font-weight: 600; }
+
+        /* Light Theme - Toolbar */
+        [data-theme="light"] .navbar, [data-theme="light"] .toolbar { background: linear-gradient(135deg, #f8f8f8, #ffffff) !important; border-bottom-color: #7c3aed !important; }
+        [data-theme="light"] .navbar a, [data-theme="light"] .toolbar a { color: #1a1a1a !important; }
+        [data-theme="light"] .navbar .home-link { color: #7c3aed !important; }
+
+        /* Light Theme - Tables */
+        [data-theme="light"] .doc table { background: #ffffff !important; border: 1px solid #ddd !important; }
+        [data-theme="light"] .doc table th { background: #f0e6ff !important; color: #7c3aed !important; border: 1px solid #ddd !important; }
+        [data-theme="light"] .doc table td { color: #1a1a1a !important; border: 1px solid #ddd !important; }
+        [data-theme="light"] .doc table tr:nth-child(even) { background: #faf8ff !important; }
+
+        /* Light Theme - Code (keep dark for contrast) */
+        [data-theme="light"] .doc code:not([class]), [data-theme="light"] .doc p code, [data-theme="light"] .doc li code {
+          background: linear-gradient(135deg, #2d2d3d 0%, #1e1e2e 100%) !important;
+          color: #d8b4fe !important;
+          border-color: #d8b4fe !important;
+          text-shadow: none !important;
+        }
+        [data-theme="light"] .doc pre, [data-theme="light"] .listingblock pre {
+          background: linear-gradient(135deg, #1e1e2e 0%, #11111b 100%) !important;
+          border-color: #7c3aed !important;
+        }
+
+        /* Light Theme - Admonitions */
+        [data-theme="light"] .admonitionblock td.content { color: #1a1a1a !important; }
+        [data-theme="light"] .admonitionblock.note { background: linear-gradient(135deg, #f3e8ff 0%, #ede4ff 100%) !important; }
+        [data-theme="light"] .admonitionblock.tip { background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%) !important; }
+        [data-theme="light"] .admonitionblock.warning { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important; }
+        [data-theme="light"] .admonitionblock.caution { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important; }
+        [data-theme="light"] .admonitionblock.important { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important; }
+
+        /* Light Theme - Footer */
+        [data-theme="light"] .footer { background: linear-gradient(135deg, #f8f8f8, #ffffff) !important; border-top-color: #7c3aed !important; color: #333 !important; }
+        [data-theme="light"] .footer a { color: #7c3aed !important; }
+
+        /* Hide default Antora source-toolbox */
+        .listingblock .content .source-toolbox { display: none !important; }
+        .listingblock .content pre { padding-top: 2.5rem !important; }
+
+output:
+  dir: ./build/site
+
+asciidoc:
+  extensions:
+    - asciidoctor-kroki
+  attributes:
+    icons: font
+    source-highlighter: highlight.js
+    experimental: ''
+    kroki-server-url: https://kroki.io
+    kroki-fetch-diagram: true

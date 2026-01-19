@@ -1,0 +1,459 @@
+/* ============================================
+   Obsidian AsciiDoc Viewer - Styles
+   ============================================ */
+
+/* === View Container === */
+.asciidoc-view-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* === Toolbar === */
+.asciidoc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+.asciidoc-toolbar-group {
+  display: flex;
+  gap: 4px;
+}
+
+.asciidoc-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+
+.asciidoc-toolbar-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.asciidoc-toolbar-btn.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.asciidoc-toolbar-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.asciidoc-toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asciidoc-file-type {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+/* === Editor Container === */
+.asciidoc-editor-container {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.asciidoc-editor {
+  flex: 1;
+  width: 100%;
+  padding: 20px;
+  border: none;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  tab-size: 2;
+}
+
+.asciidoc-editor::placeholder {
+  color: var(--text-faint);
+}
+
+/* === Preview Container === */
+.asciidoc-preview-container {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* === Base Container === */
+.asciidoc-view {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.asciidoc-content {
+  color: var(--text-normal);
+}
+
+/* === Typography === */
+.asciidoc-content h1,
+.asciidoc-content h2,
+.asciidoc-content h3,
+.asciidoc-content h4,
+.asciidoc-content h5,
+.asciidoc-content h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-normal);
+}
+
+.asciidoc-content h1 { font-size: 2em; border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.3em; }
+.asciidoc-content h2 { font-size: 1.5em; }
+.asciidoc-content h3 { font-size: 1.25em; }
+.asciidoc-content h4 { font-size: 1.1em; }
+.asciidoc-content h5 { font-size: 1em; }
+.asciidoc-content h6 { font-size: 0.9em; color: var(--text-muted); }
+
+.asciidoc-content p {
+  margin: 0 0 1em 0;
+}
+
+.asciidoc-content a {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+
+.asciidoc-content a:hover {
+  text-decoration: underline;
+}
+
+/* External link indicator */
+.asciidoc-content a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+/* === Code Blocks === */
+.asciidoc-content pre {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.asciidoc-content code {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+}
+
+.asciidoc-content :not(pre) > code {
+  background: var(--background-secondary);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+}
+
+/* === Lists === */
+.asciidoc-content ul,
+.asciidoc-content ol {
+  margin: 0 0 1em 0;
+  padding-left: 2em;
+}
+
+.asciidoc-content li {
+  margin: 0.3em 0;
+}
+
+.asciidoc-content dl {
+  margin: 1em 0;
+}
+
+.asciidoc-content dt {
+  font-weight: 600;
+  margin-top: 1em;
+}
+
+.asciidoc-content dd {
+  margin-left: 2em;
+  margin-top: 0.3em;
+}
+
+/* === Tables === */
+.asciidoc-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+.asciidoc-content th,
+.asciidoc-content td {
+  border: 1px solid var(--background-modifier-border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.asciidoc-content th {
+  background: var(--background-secondary);
+  font-weight: 600;
+}
+
+.asciidoc-content tr:nth-child(even) {
+  background: var(--background-secondary-alt);
+}
+
+/* === Blockquotes === */
+.asciidoc-content blockquote {
+  border-left: 4px solid var(--text-accent);
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+}
+
+.asciidoc-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* === Admonitions === */
+.asciidoc-content .admonitionblock {
+  margin: 1em 0;
+  padding: 1em;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+
+.asciidoc-content .admonitionblock.note {
+  background: rgba(var(--color-blue-rgb), 0.1);
+  border-left-color: var(--color-blue);
+}
+
+.asciidoc-content .admonitionblock.tip {
+  background: rgba(var(--color-green-rgb), 0.1);
+  border-left-color: var(--color-green);
+}
+
+.asciidoc-content .admonitionblock.warning {
+  background: rgba(var(--color-yellow-rgb), 0.1);
+  border-left-color: var(--color-yellow);
+}
+
+.asciidoc-content .admonitionblock.caution {
+  background: rgba(var(--color-orange-rgb), 0.1);
+  border-left-color: var(--color-orange);
+}
+
+.asciidoc-content .admonitionblock.important {
+  background: rgba(var(--color-red-rgb), 0.1);
+  border-left-color: var(--color-red);
+}
+
+.asciidoc-content .admonitionblock .title {
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+/* === Diagrams === */
+.diagram {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram-mermaid {
+  background: var(--background-primary);
+  padding: 1em;
+  border-radius: 6px;
+}
+
+.diagram-plantuml {
+  background: var(--background-secondary);
+  padding: 1em;
+  border-radius: 6px;
+}
+
+/* === Diagram Errors === */
+.mermaid-error,
+.plantuml-error,
+.plantuml-disabled,
+.plantuml-security-error {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 1em;
+  margin: 1em 0;
+}
+
+.mermaid-error-title,
+.plantuml-error-title {
+  font-weight: 600;
+  color: var(--text-error);
+  margin-bottom: 0.5em;
+}
+
+.mermaid-error-message,
+.plantuml-error-message {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+.plantuml-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--text-muted);
+  margin-bottom: 0.5em;
+}
+
+.plantuml-notice-icon,
+.plantuml-security-icon {
+  font-weight: 600;
+  padding: 0.2em 0.5em;
+  border-radius: 3px;
+  font-size: 0.8em;
+}
+
+.plantuml-notice-icon {
+  background: var(--background-modifier-message);
+}
+
+.plantuml-security-icon {
+  background: var(--background-modifier-error);
+  color: var(--text-on-accent);
+}
+
+.plantuml-source summary {
+  cursor: pointer;
+  color: var(--text-accent);
+}
+
+/* === Images === */
+.asciidoc-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.asciidoc-content figure {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+.asciidoc-content figcaption {
+  font-size: 0.9em;
+  color: var(--text-muted);
+  margin-top: 0.5em;
+}
+
+/* === Details/Summary === */
+.asciidoc-content details {
+  margin: 1em 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0.5em 1em;
+}
+
+.asciidoc-content summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.asciidoc-content details[open] summary {
+  margin-bottom: 0.5em;
+}
+
+/* === Render Errors === */
+.asciidoc-error {
+  background: rgba(var(--color-red-rgb), 0.1);
+  border: 1px solid var(--color-red);
+  border-radius: 6px;
+  padding: 1em;
+  margin: 1em 0;
+}
+
+.asciidoc-error-title {
+  font-weight: 600;
+  color: var(--text-error);
+  margin-bottom: 0.5em;
+}
+
+.asciidoc-error-message {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+}
+
+/* === Security Banner (Settings) === */
+.asciidoc-security-banner {
+  font-size: 0.9em;
+}
+
+.asciidoc-security-banner p {
+  margin: 0.5em 0 0 0;
+  font-size: 0.9em;
+}
+
+/* === Theme: Obsidian Native === */
+.theme-obsidian-native {
+  /* Uses Obsidian's default CSS variables */
+}
+
+/* === Theme: Classic Asciidoctor === */
+.theme-asciidoctor {
+  font-family: Georgia, serif;
+}
+
+.theme-asciidoctor h1,
+.theme-asciidoctor h2,
+.theme-asciidoctor h3 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.theme-asciidoctor pre,
+.theme-asciidoctor code {
+  background: #f8f8f8;
+}
+
+/* === Theme: Minimal === */
+.theme-default {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.theme-default pre {
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+}
+
+/* === Blocked Content Indicator === */
+[data-blocked-url="true"],
+[data-blocked-src="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

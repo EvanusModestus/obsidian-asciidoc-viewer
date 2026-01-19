@@ -1,0 +1,109 @@
+= URL Filtering
+:description: How URLs are validated and filtered for security
+:page-toclevels: 2
+
+== URL Security
+
+URLs in AsciiDoc documents (links, images) are validated before rendering.
+
+== Allowed Protocols
+
+[cols="1,1,2"]
+|===
+|Protocol |Status |Notes
+
+|`https://`
+|Conditional
+|Allowed if "External Images/Links" enabled
+
+|`http://`
+|Blocked
+|Insecure - data can be intercepted
+
+|`obsidian://`
+|Allowed
+|Internal Obsidian app links
+
+|`mailto:`
+|Allowed
+|Email links
+
+|`tel:`
+|Allowed
+|Phone links
+|===
+
+== Blocked Protocols
+
+These protocols are always blocked regardless of settings:
+
+[cols="1,2"]
+|===
+|Protocol |Risk
+
+|`javascript:`
+|XSS - executes arbitrary JavaScript
+
+|`data:`
+|Can embed malicious content
+
+|`file://`
+|Local file system access
+
+|`vbscript:`
+|Windows script execution
+|===
+
+== External Resource Control
+
+By default, external images are blocked. This prevents:
+
+* **Tracking pixels** - Remote servers can log when you view a document
+* **Fingerprinting** - Image requests reveal your IP and metadata
+* **Content injection** - Remote images can be swapped for malicious content
+
+=== Enabling External Images
+
+To allow external images:
+
+. Open Settings → AsciiDoc Viewer
+. Enable "Allow External Images"
+
+CAUTION: Only enable this for trusted documents or in controlled environments.
+
+== Blocked URL Indicators
+
+When a URL is blocked:
+
+* Links show `[Blocked URL]` instead of being clickable
+* Images show `[Image blocked by security policy]`
+* The element has `data-blocked-url="true"` or `data-blocked-src="true"` attribute
+
+== Implementation
+
+URL validation happens in the sanitization layer:
+
+[source,typescript]
+----
+function isUrlSafe(url: string, settings: Settings): boolean {
+  // Block dangerous protocols
+  const dangerousProtocols = [
+    'javascript:', 'data:', 'file:', 'vbscript:'
+  ];
+
+  for (const protocol of dangerousProtocols) {
+    if (url.toLowerCase().startsWith(protocol)) {
+      return false;
+    }
+  }
+
+  // Check external image setting
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return settings.allowExternalImages;
+  }
+
+  // Allow internal protocols
+  const safeProtocols = ['obsidian:', 'mailto:', 'tel:'];
+  return safeProtocols.some(p => url.startsWith(p));
+}
+----

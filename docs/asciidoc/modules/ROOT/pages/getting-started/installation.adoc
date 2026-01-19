@@ -1,0 +1,83 @@
+= Installation
+:description: How to install the Obsidian AsciiDoc Viewer plugin
+:page-toclevels: 2
+
+== Manual Installation
+
+. Download the latest release files:
+** `main.js`
+** `manifest.json`
+** `styles.css`
+
+. Create the plugin directory in your vault:
++
+[source,bash]
+----
+mkdir -p <your-vault>/.obsidian/plugins/obsidian-asciidoc-viewer/
+----
+
+. Copy the files to the plugin directory:
++
+[source,bash]
+----
+cp main.js manifest.json styles.css \
+  <your-vault>/.obsidian/plugins/obsidian-asciidoc-viewer/
+----
+
+. Enable the plugin:
+** Open Obsidian Settings
+** Go to Community plugins
+** Find "AsciiDoc Viewer" and enable it
+
+== From Source
+
+=== Prerequisites
+
+* Node.js 18+
+* npm
+
+=== Build Steps
+
+[source,bash]
+----
+git clone https://github.com/yourusername/obsidian-asciidoc-viewer.git
+cd obsidian-asciidoc-viewer
+npm install
+npm run build
+----
+
+=== Install to Vault
+
+[source,bash]
+----
+cp main.js manifest.json styles.css \
+  <your-vault>/.obsidian/plugins/obsidian-asciidoc-viewer/
+----
+
+== Verify Installation
+
+. Restart Obsidian (or reload the app with `Ctrl+R`)
+. Create a test file `test.adoc` with:
++
+[source,asciidoc]
+----
+= Hello AsciiDoc
+
+This is a test document.
+
+== Features
+
+* Bold: *bold text*
+* Italic: _italic text_
+* Code: `inline code`
+
+[source,javascript]
+ ----
+ console.log('Hello from AsciiDoc!');
+ ----
+----
+
+. Open the file - it should render automatically
+. Press `Ctrl+E` to toggle between edit and read mode
+
+TIP: If the file opens as plain text, right-click and select "Open as AsciiDoc".

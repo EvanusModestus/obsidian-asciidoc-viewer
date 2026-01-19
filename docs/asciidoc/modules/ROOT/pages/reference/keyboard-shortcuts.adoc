@@ -1,0 +1,61 @@
+= Keyboard Shortcuts
+:description: All keyboard shortcuts for the AsciiDoc Viewer
+:page-toclevels: 2
+
+== Global Shortcuts
+
+These shortcuts work when an AsciiDoc file is active:
+
+[cols="1,2"]
+|===
+|Shortcut |Action
+
+|`Ctrl+E` / `Cmd+E`
+|Toggle between Edit and Read mode
+|===
+
+== Edit Mode Shortcuts
+
+These shortcuts work in the source editor:
+
+[cols="1,2"]
+|===
+|Shortcut |Action
+
+|`Ctrl+S` / `Cmd+S`
+|Save and switch to Read mode
+
+|`Tab`
+|Insert 2-space indent
+
+|Standard editing
+|Select, copy, paste, undo work as expected
+|===
+
+== Command Palette
+
+Access commands via `Ctrl+P` / `Cmd+P`:
+
+[cols="1,2"]
+|===
+|Command |Description
+
+|AsciiDoc: Toggle edit/read mode
+|Switch between editing and preview
+
+|AsciiDoc: Open current file as AsciiDoc
+|Force open file in AsciiDoc view
+
+|AsciiDoc: Reload AsciiDoc view
+|Refresh the preview (after settings change)
+|===
+
+== Customizing Shortcuts
+
+You can rebind any command in Obsidian:
+
+. Open Settings → Hotkeys
+. Search for "AsciiDoc"
+. Click the hotkey field to change it
+
+NOTE: The `Ctrl+E` shortcut may conflict with Obsidian's default markdown toggle. Both work independently based on the active file type.

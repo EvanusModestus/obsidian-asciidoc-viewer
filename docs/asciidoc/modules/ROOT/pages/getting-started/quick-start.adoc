@@ -1,0 +1,76 @@
+= Quick Start
+:description: Get started with AsciiDoc in Obsidian in 5 minutes
+:page-toclevels: 2
+
+== Your First AsciiDoc File
+
+Create a new file with `.adoc` extension in your vault:
+
+[source,asciidoc]
+----
+= My First AsciiDoc Document
+:author: Your Name
+:description: Learning AsciiDoc in Obsidian
+
+== Introduction
+
+Welcome to AsciiDoc! This format gives you:
+
+* **Semantic markup** - meaning over presentation
+* **Multiple outputs** - HTML, PDF, EPUB from same source
+* **Professional features** - admonitions, cross-references, includes
+
+== Basic Formatting
+
+*Bold text* and _italic text_ and `monospace text`.
+
+=== Lists
+
+. First item
+. Second item
+.. Nested item
+.. Another nested item
+. Third item
+
+=== Code Blocks
+
+[source,python]
+ ----
+ def hello():
+     print("Hello from AsciiDoc!")
+ ----
+
+=== Admonitions
+
+NOTE: This is a note block for additional information.
+
+TIP: Tips help users work more efficiently.
+
+WARNING: Warnings alert users to potential issues.
+
+IMPORTANT: Important information that shouldn't be missed.
+
+CAUTION: Caution blocks warn about dangerous operations.
+----
+
+== Keyboard Shortcuts
+
+[cols="1,2"]
+|===
+|Shortcut |Action
+
+|`Ctrl+E`
+|Toggle between Edit and Read mode
+
+|`Ctrl+S`
+|Save and switch to Read mode (in Edit mode)
+
+|`Tab`
+|Insert 2-space indent (in Edit mode)
+|===
+
+== Next Steps
+
+* xref:security/security-model.adoc[Learn about the security model]
+* xref:features/diagrams.adoc[Add Mermaid diagrams]
+* xref:reference/settings.adoc[Configure settings]

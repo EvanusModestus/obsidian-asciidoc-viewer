@@ -1,0 +1,159 @@
+= Diagram Support
+:description: Mermaid and PlantUML diagram rendering
+:page-toclevels: 2
+
+== Overview
+
+The plugin supports two diagram formats:
+
+[cols="1,1,1,1"]
+|===
+|Format |Rendering |Network |Default
+
+|**Mermaid**
+|Client-side (bundled)
+|None
+|Enabled
+
+|**PlantUML**
+|Self-hosted Kroki
+|Local only
+|Disabled
+|===
+
+== Mermaid Diagrams
+
+Mermaid.js is bundled with the plugin and renders entirely client-side.
+
+=== Security
+
+Mermaid runs with strict security:
+
+[source,typescript]
+----
+mermaid.initialize({
+  securityLevel: 'strict',
+  flowchart: { htmlLabels: false }
+});
+----
+
+=== Example: Flowchart
+
+[mermaid]
+----
+graph TD
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Action 1]
+    B -->|No| D[Action 2]
+    C --> E[End]
+    D --> E
+
+    style A fill:#2a1a4a,stroke:#cba6f7,color:#e0e0e0
+    style B fill:#2a1a4a,stroke:#f9e2af,color:#e0e0e0
+    style C fill:#1a3a2a,stroke:#a6e3a1,color:#e0e0e0
+    style D fill:#3a2a1a,stroke:#fab387,color:#e0e0e0
+    style E fill:#2a1a4a,stroke:#89b4fa,color:#e0e0e0
+----
+
+=== Example: Sequence Diagram
+
+[mermaid]
+----
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant D as Database
+
+    C->>S: Request
+    S->>D: Query
+    D-->>S: Results
+    S-->>C: Response
+----
+
+=== Supported Diagram Types
+
+* Flowcharts (`graph TD`, `graph LR`)
+* Sequence diagrams
+* Class diagrams
+* State diagrams
+* Entity Relationship diagrams
+* Gantt charts
+* Pie charts
+* Git graphs
+
+== PlantUML Diagrams
+
+PlantUML requires a self-hosted Kroki server for rendering.
+
+=== Why Self-Hosted?
+
+Public Kroki servers:
+
+* Receive your diagram source code
+* Can log and track your content
+* May be unavailable
+
+Self-hosted ensures:
+
+* Full control over your data
+* Network isolation
+* No external dependencies
+
+=== Setting Up Kroki
+
+Run Kroki locally with Docker:
+
+[source,bash]
+----
+docker run -d -p 8000:8000 yuzutech/kroki
+----
+
+Then configure in settings:
+
+. Open Settings → AsciiDoc Viewer
+. Set Diagram Strategy to "Self-Hosted Kroki"
+. Set Kroki Server URL to `http://localhost:8000`
+
+=== Example: PlantUML
+
+[source,asciidoc]
+----
+[source,plantuml]
+ ----
+ @startuml
+ actor User
+ participant "Web App" as webapp
+ database "Database" as db
+
+ User -> webapp: Login
+ webapp -> db: Verify credentials
+ db --> webapp: User data
+ webapp --> User: Dashboard
+ @enduml
+ ----
+----
+
+=== URL Restrictions
+
+The Kroki server URL must be:
+
+* `localhost` or `127.0.0.1`
+* Private IP range (`10.x.x.x`, `192.168.x.x`, `172.16-31.x.x`)
+
+Public URLs are blocked for security.
+
+== Diagram Strategy Settings
+
+[cols="1,2"]
+|===
+|Setting |Description
+
+|**Disabled**
+|No diagram rendering
+
+|**Mermaid Only**
+|Client-side Mermaid only (default)
+
+|**Self-Hosted Kroki**
+|Mermaid + PlantUML via local Kroki
+|===
