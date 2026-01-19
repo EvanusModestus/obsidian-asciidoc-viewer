@@ -8,9 +8,9 @@ site:
 
 content:
   sources:
-    - url: .
+    - url: https://github.com/EvanusModestus/obsidian-asciidoc-viewer.git
       start_path: docs/asciidoc
-      branches: HEAD
+      branches: main
 
 ui:
   bundle:
