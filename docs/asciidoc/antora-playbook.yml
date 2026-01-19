@@ -3,13 +3,13 @@
 
 site:
   title: Obsidian AsciiDoc Viewer
-  url: https://docs.example.com
+  url: https://evanusmodestus.github.io/obsidian-asciidoc-viewer
   start_page: obsidian-asciidoc::index.adoc
 
 content:
   sources:
-    - url: /home/evanusmodestus/atelier/_bibliotheca/Principia
-      start_path: 02_Assets/PRJ-OBSIDIAN-ASCIIDOC/docs/asciidoc
+    - url: .
+      start_path: docs/asciidoc
       branches: HEAD
 
 ui:

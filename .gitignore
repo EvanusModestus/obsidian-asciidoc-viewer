@@ -1,9 +1,11 @@
-# Build output
-main.js
-
 # npm
 node_modules/
-package-lock.json
+
+# Antora build output
+docs/asciidoc/build/
+
+# PDF build output (optional - keep for releases)
+# docs/asciidoc/pdf/output/
 
 # IDE
 .idea/
