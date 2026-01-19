@@ -2,6 +2,7 @@
 node_modules/
 
 # Antora build output
+build/
 docs/asciidoc/build/
 
 # PDF build output (optional - keep for releases)
