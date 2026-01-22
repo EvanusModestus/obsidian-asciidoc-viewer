@@ -1,17 +1,21 @@
 import type { AsciidocSettings } from '../settings/SettingsInterface';
 import { MermaidConverter } from '../converters/MermaidConverter';
 import { PlantUMLConverter } from '../converters/PlantUMLConverter';
+import { SanitizationLayer } from './SanitizationLayer';
 
 /**
  * Unified diagram processor - coordinates Mermaid and PlantUML rendering
+ * All SVG output is sanitized before DOM insertion for defense-in-depth
  */
 export class DiagramProcessor {
   private mermaid: MermaidConverter;
   private plantuml: PlantUMLConverter;
+  private sanitizer: SanitizationLayer;
   private settings: AsciidocSettings;
 
-  constructor(settings: AsciidocSettings) {
+  constructor(settings: AsciidocSettings, sanitizer: SanitizationLayer) {
     this.settings = settings;
+    this.sanitizer = sanitizer;
     this.mermaid = new MermaidConverter();
     this.plantuml = new PlantUMLConverter(settings);
   }
@@ -61,7 +65,8 @@ export class DiagramProcessor {
         const svg = await this.mermaid.render(code);
         const wrapper = document.createElement('div');
         wrapper.className = 'diagram diagram-mermaid';
-        wrapper.innerHTML = svg;
+        // Sanitize SVG output for defense-in-depth (even Mermaid strict mode)
+        wrapper.appendChild(this.sanitizer.sanitize(svg));
 
         // Replace the original block
         const parent = block.closest('pre') || block.closest('div.listingblock') || block;
@@ -97,7 +102,8 @@ export class DiagramProcessor {
         const svg = await this.plantuml.render(code);
         const wrapper = document.createElement('div');
         wrapper.className = 'diagram diagram-plantuml';
-        wrapper.innerHTML = svg;
+        // Sanitize SVG from Kroki server for defense-in-depth
+        wrapper.appendChild(this.sanitizer.sanitize(svg));
 
         // Replace the original block
         const parent = block.closest('pre') || block.closest('div.listingblock') || block;

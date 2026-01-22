@@ -52,7 +52,7 @@ export function isUrlSafe(url: string, settings: AsciidocSettings): boolean {
 
   // Block dangerous protocols
   if (trimmed.startsWith('javascript:')) return false;
-  if (trimmed.startsWith('data:') && !trimmed.startsWith('data:image/svg+xml')) return false;
+  if (trimmed.startsWith('data:')) return false;  // Block ALL data URIs - SVG can contain scripts
   if (trimmed.startsWith('vbscript:')) return false;
 
   // Check external resources policy

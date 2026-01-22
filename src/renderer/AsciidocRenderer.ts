@@ -21,7 +21,7 @@ export class AsciidocRenderer {
   constructor(settings: AsciidocSettings) {
     this.settings = settings;
     this.sanitizer = new SanitizationLayer(settings);
-    this.diagramProcessor = new DiagramProcessor(settings);
+    this.diagramProcessor = new DiagramProcessor(settings, this.sanitizer);
   }
 
   updateSettings(settings: AsciidocSettings): void {

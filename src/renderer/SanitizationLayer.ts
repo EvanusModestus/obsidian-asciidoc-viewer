@@ -78,9 +78,9 @@ export class SanitizationLayer {
         'img', 'figure', 'figcaption',
         // AsciiDoc specific
         'details', 'summary', 'blockquote',
-        // SVG for diagrams
+        // SVG for diagrams (foreignObject removed - can embed arbitrary HTML/XSS)
         'svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon',
-        'text', 'tspan', 'defs', 'use', 'marker', 'clipPath', 'mask', 'foreignObject',
+        'text', 'tspan', 'defs', 'use', 'marker', 'clipPath', 'mask',
         'linearGradient', 'radialGradient', 'stop', 'pattern', 'symbol', 'title', 'desc',
       ],
 
