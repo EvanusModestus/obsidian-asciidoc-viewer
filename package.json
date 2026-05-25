@@ -29,6 +29,6 @@
     "@asciidoctor/core": "^3.0.4",
     "asciidoctor-kroki": "^0.18.1",
     "dompurify": "^3.2.3",
-    "mermaid": "^11.4.1"
+    "mermaid": "^11.15.0"
   }
 }
